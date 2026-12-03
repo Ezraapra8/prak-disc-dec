@@ -116,7 +116,5 @@ src/
 
 ## 3.Perbaikan Kode gRPC Server, Kompilasi service.proto, dan Pengujian gRPC Client
 
-<img src="images/gambar 5_m 9.png" width="680">
-
 <p align ="justify">Pada bagian praktik untuk layanan gRPC, proses diawali dengan memperbaiki referensi user_pb2.SdmResponse() menjadi service_pb2.SdmResponse() pada src/grpc/server/server.py menggunakan sed -i agar penanganan kondisi data kosong (id=10000) merujuk pada modul stub service_pb2 yang diimpor dan tidak memicu pengecualian NameError. Setelah perbaikan berkas sumber tersimpan, perintah python -m grpc_tools.protoc -I. --python_out=. --grpc_python_out=. service.proto dijalankan pada direktori src/grpc/server dan src/grpc/client untuk memproses kontrak service.proto (SdmRequest, SdmResponse, dan SdmService) serta membangkitkan ulang berkas service_pb2.py dan service_pb2_grpc.py sesuai lingkungan Windows. Kompilasi ulang stub ini menjadi prasyarat sebelum menjalankan proses karena menjamin kesamaan definisi serialisasi biner Protocol Buffers antara peladen dan klien. Selanjutnya, pada sesi Git Bash pertama, python server.py menginisialisasi ThreadPoolExecutor(max_workers=10) dan mendengarkan panggilan RPC pada port [::]:50051 menggunakan basis data departemen-sdm.db, sedangkan pada sesi Git Bash kedua, python client.py mengirimkan permintaan id=1 yang mencetak nama karyawan serta id=10000 yang mengembalikan StatusCode.NOT_FOUND - User not found.
 
