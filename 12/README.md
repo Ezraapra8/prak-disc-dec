@@ -121,7 +121,6 @@ if __name__ == "__main__":
     print("\nProgram Selesai.")
 ```
 
-
 **Pembuatan Kode Program Komunikasi P2P (`simple_chat.py`)**
 
 <img src="images/gambar1_m12.png" width="600">
@@ -196,7 +195,6 @@ Keluaran terminal Git Bash saat menjalankan `python dht.py` yang menampilkan pem
 
 <p align="justify">Skrip `read_torrent.py` dirancang untuk mengurai isi metadata berkas `.torrent` yang dikodekan dalam format *bencode* menggunakan pustaka `bcoding` dan `hashlib`. Tujuan utamanya adalah mengekstraksi parameter krusial yang dibutuhkan klien BitTorrent sebelum memulai proses pengunduhan *peer-to-peer*, seperti alamat *tracker*, nama berkas, ukuran total, dan jumlah potongan data. Pada fungsi `baca_metadata_torrent()`, berkas target dibuka dalam mode baca biner (`"rb"`) karena format *bencode* dapat memuat urutan byte mentah seperti daftar *hash* SHA-1 pada kunci `pieces`. Setelah aliran berkas berhasil didekode oleh `bcoding.bdecode(f)` menjadi struktur kamus Python, program mengambil URL *tracker* melalui `data_torrent.get('announce')`. Selanjutnya, kamus `info` diperiksa untuk mencetak nama berkas, ukuran total dalam byte, serta panjang tiap potongan (`piece length`). Untuk menghasilkan identitas unik torrent (`info_hash`), kamus `info` dikodekan ulang ke format bencode dengan `bcoding.bencode(info)` lalu dihitung nilai ringkasan SHA-1 menggunakan `hashlib.sha1()`. Nilai `info_hash` inilah yang digunakan oleh jaringan BitTorrent dan DHT untuk mengenali berkas yang sama secara global tanpa bergantung pada nama berkasnya. Sementara itu, jumlah total potongan berkas dihitung dari `len(pieces) // 20` karena setiap potongan diwakili oleh tepat 20 byte *digest* SHA-1 biner. Terakhir, blok penanganan kesalahan `FileNotFoundError` dan `Exception` memastikan skrip tetap memberikan informasi diagnostik yang jelas apabila jalur berkas keliru atau struktur data mengalami kerusakan.</p>
 
----
 
 ### Verifikasi Keberadaan Berkas `.torrent` di Direktori Praktikum
 
